@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Formulario de Búsqueda</title>
+</head>
+<body>
+    <!-- Formulario -->
+    <form method="GET">
+        Nombre:
+        <input type="text" name="nombre" />
+        <input type="submit" value="Buscar" />
+    </form>
+
+    <!-- Resultado -->
+    <div id="resultado"></div>
+
+    <!-- Script de búsqueda -->
+    <script type="application/javascript">
+        var busqueda = new URLSearchParams(document.location.search);
+        if (busqueda.has("nombre")) {
+            document.getElementById("resultado").innerHTML = 
+                "Nombre buscado: " + busqueda.get("nombre");
+        }
+    </script>
+</body>
+</html>
